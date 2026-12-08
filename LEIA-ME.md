@@ -1,5 +1,7 @@
 # Atlas do Universo
 
-Cópia estática do Atlas para hospedagem em um servidor HTTP, como GitHub Pages. Execute localmente com `python -m http.server` nesta pasta. As imagens são arquivos de texto base64 em imagens/ e o navegador as carrega automaticamente.
+Cópia estática do conteúdo do Atlas. O index carrega as partes comprimidas; precisa de um servidor HTTP e navegador com DecompressionStream.
 
-As notícias, a foto APOD e os catálogos são capturas fixas, sem atualização automática. O Atlas original permanece em https://pages.toqi.life/p/5ovbsid4w5yit5hjsoignxgl3y.
+As imagens NÃO estão neste repositório: dependem da versão 4 do site original no Toqi, e deixarão de carregar se esses endereços desaparecerem. Notícias, foto e catálogos são uma captura fixa de 8/12/2026 e não se atualizam automaticamente. GitHub Pages ainda não foi ativado nem testado.
+
+Atlas original: https://pages.toqi.life/p/5ovbsid4w5yit5hjsoignxgl3y
