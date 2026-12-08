@@ -1,0 +1,37 @@
+name: Importar imagens do Atlas
+on:
+  push:
+    paths:
+      - .github/workflows/importar-imagens.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar e verificar as imagens originais
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, urllib.request
+          imagens = {'astron-01.jpg': '01baabf4c6b7c8f4c5679378ebf16eb45d358f7c982dfb0d4e3bae6ca2940d67', 'astron-02.jpg': '3b3ba1331e8b987a984975e96b93d795ee17747a9f9318ed8282c80d646af1ca', 'astron-03.jpg': 'fdea55f11f16550112e7441a381bb2bf4adb0d3d0af152401998a2ce9fe36044', 'astron-04.jpg': '98f604c5cea3d7b5466a7911469806dcf546656374240ebbec6d70a576bbfe24', 'astron-05.jpg': 'f3596d6aad4ab3c2f0552a8dbdedfdb94d979582a3c31ebb2b5c2ff040296d89', 'astron-06.jpg': '48cabe444cc60b6d6a6dd2e3b8d47dc48fdb66999178016164a28f59f6a1dc69', 'astron-07.jpg': '94d96facc18802851ee36a6ebdb96bdff4547f33461117c43de1723f1e6ffcea', 'astron-08.jpg': '7a9e5b5f6ccded93991629a471f1417d01504bd79055717bc16313ecd345a4a4', 'astron-09.jpg': 'd90bee957f6b1f2e036857a046b6387a2999a4c0b3d327e35c7952a2076e47e7', 'astron-10.jpg': 'e9739f57535bf5fd3bc7b79f305f61764238f86cfa62ce514370d158e41f4f28', 'astron-11.jpg': '3b816bf2a8251c62ad7758975b98bf5a49f2c38a53620c816d3cf05cc24f12ae', 'astron-12.jpg': 'f4ba53453fafca194d2c96b6e3c92046bafc63b166edb9c8b541d7d9fa044edc', 'carina-hero.jpg': '567de2b87cb21ec5a70998aa1bccbdde88ee07c2c516497f5e3fa535ce536954', 'novidades-apod.jpg': 'cb2f9a5bf3935f6f3bdbf676317392d524b6ecf56d6a30ad3f29e76d02805b1f'}
+          pasta = pathlib.Path('imagens')
+          pasta.mkdir(exist_ok=True)
+          base = 'https://5ovbsid4w5yit5hjsoignxgl3y.content.toqi.life/v/4/'
+          for nome, esperado in imagens.items():
+              with urllib.request.urlopen(base + nome, timeout=30) as resposta:
+                  dados = resposta.read()
+              if hashlib.sha256(dados).hexdigest() != esperado:
+                  raise SystemExit('Imagem não confere: ' + nome)
+              (pasta / nome).write_bytes(dados)
+          PY
+      - name: Salvar imagens no repositório
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add imagens/*.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m 'Adicionar imagens originais do Atlas'
+            git push
+          fi
