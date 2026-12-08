@@ -1,7 +1,7 @@
 # Atlas do Universo
 
-Cópia estática do conteúdo e das 14 imagens do Atlas. O index carrega as partes comprimidas; precisa de servidor HTTP e navegador com DecompressionStream. As imagens estão na pasta imagens/ e a cópia não depende do Toqi para carregá-las.
+Cópia estática publicada em https://celsonoriente-byte.github.io/atlas-do-universo/ com 14 imagens na pasta imagens/.
 
-Notícias, foto e catálogos são uma captura fixa de 8/12/2026 e não se atualizam automaticamente. GitHub Pages ainda não foi ativado nem testado.
+As notícias, a foto do dia e os catálogos são uma captura fixa e não se atualizam automaticamente. Alguns recursos dinâmicos do site original não estão disponíveis nesta cópia.
 
 Atlas original: https://pages.toqi.life/p/5ovbsid4w5yit5hjsoignxgl3y
